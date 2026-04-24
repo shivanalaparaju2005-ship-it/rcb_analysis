@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RCB Analytics Command Center | IPL 2022–2025</title>
+  <meta name="description" content="Professional Royal Challengers Bangalore analytics dashboard covering IPL seasons 2022 to 2025. Team performance, player stats, and advanced insights." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet" />
+
+  <!-- Plotly.js -->
+  <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ═══════════════ HEADER ═══════════════ -->
+<header class="header">
+  <div class="header-left">
+    <div class="rcb-logo">
+      <div class="logo-ring">
+        <span class="logo-text">RCB</span>
+      </div>
+    </div>
+    <div class="header-title">
+      <h1>Analytics Command Center</h1>
+      <p class="header-sub">Royal Challengers Bangalore · IPL 2022–2025</p>
+    </div>
+  </div>
+
+  <div class="header-right">
+    <div class="live-badge">
+      <span class="live-dot"></span>
+      <span>LIVE ANALYTICS</span>
+    </div>
+    <div class="season-chips" id="seasonChips">
+      <button class="chip active" data-season="all" onclick="filterSeason('all')">All</button>
+      <button class="chip" data-season="2022" onclick="filterSeason('2022')">2022</button>
+      <button class="chip" data-season="2023" onclick="filterSeason('2023')">2023</button>
+      <button class="chip" data-season="2024" onclick="filterSeason('2024')">2024</button>
+      <button class="chip" data-season="2025" onclick="filterSeason('2025')">2025</button>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════ NAV ═══════════════ -->
+<nav class="nav-bar">
+  <button class="nav-btn active" id="nav-overview"   onclick="showTab('overview')">
+    <span class="nav-icon">⚡</span>Executive Overview
+  </button>
+  <button class="nav-btn" id="nav-team"     onclick="showTab('team')">
+    <span class="nav-icon">🏏</span>Team Analysis
+  </button>
+  <button class="nav-btn" id="nav-player"   onclick="showTab('player')">
+    <span class="nav-icon">👤</span>Player Analysis
+  </button>
+  <button class="nav-btn" id="nav-match"    onclick="showTab('match')">
+    <span class="nav-icon">🎯</span>Match Analysis
+  </button>
+  <button class="nav-btn" id="nav-advanced" onclick="showTab('advanced')">
+    <span class="nav-icon">🔬</span>Advanced Insights
+  </button>
+</nav>
+
+<!-- ═══════════════ FILTERS BAR ═══════════════ -->
+<div class="filter-bar">
+  <div class="filter-group">
+    <label class="filter-label">OPPONENT</label>
+    <select class="filter-select" id="oppFilter" onchange="applyFilters()">
+      <option value="all">All Opponents</option>
+      <option>Mumbai Indians</option>
+      <option>Chennai Super Kings</option>
+      <option>Delhi Capitals</option>
+      <option>Kolkata Knight Riders</option>
+      <option>Punjab Kings</option>
+      <option>Rajasthan Royals</option>
+      <option>Sunrisers Hyderabad</option>
+      <option>Gujarat Titans</option>
+      <option>Lucknow Super Giants</option>
+    </select>
+  </div>
+  <div class="filter-group">
+    <label class="filter-label">VENUE</label>
+    <select class="filter-select" id="venueFilter" onchange="applyFilters()">
+      <option value="all">All Venues</option>
+      <option>Chinnaswamy (Home)</option>
+      <option>Wankhede (Away)</option>
+      <option>Eden Gardens (Away)</option>
+      <option>MA Chidambaram (Away)</option>
+      <option>Narendra Modi (Away)</option>
+    </select>
+  </div>
+  <div class="filter-group">
+    <label class="filter-label">PLAYER ROLE</label>
+    <select class="filter-select" id="roleFilter" onchange="applyFilters()">
+      <option value="all">All Roles</option>
+      <option>Batsman</option>
+      <option>Bowler</option>
+      <option>All-rounder</option>
+      <option>WK-Batsman</option>
+    </select>
+  </div>
+  <button class="reset-btn" onclick="resetFilters()">↺ Reset</button>
+</div>
+
+<!-- ═══════════════ MAIN CONTENT ═══════════════ -->
+<main class="main-content">
+
+  <!-- ─────── TAB 1: EXECUTIVE OVERVIEW ─────── -->
+  <section id="tab-overview" class="tab-section active">
+
+    <!-- KPI Cards -->
+    <div class="kpi-grid" id="kpiGrid">
+      <div class="kpi-card" id="kpi-winpct">
+        <div class="kpi-icon">🏆</div>
+        <div class="kpi-val" id="kv-winpct">–</div>
+        <div class="kpi-label">Win Rate</div>
+        <div class="kpi-delta" id="kd-winpct">vs prev season</div>
+      </div>
+      <div class="kpi-card" id="kpi-runs">
+        <div class="kpi-icon">🏏</div>
+        <div class="kpi-val" id="kv-runs">–</div>
+        <div class="kpi-label">Total Runs</div>
+        <div class="kpi-delta" id="kd-runs">2022–2025</div>
+      </div>
+      <div class="kpi-card" id="kpi-wickets">
+        <div class="kpi-icon">🎳</div>
+        <div class="kpi-val" id="kv-wickets">–</div>
+        <div class="kpi-label">Wickets Taken</div>
+        <div class="kpi-delta" id="kd-wickets">2022–2025</div>
+      </div>
+      <div class="kpi-card" id="kpi-nrr">
+        <div class="kpi-icon">📈</div>
+        <div class="kpi-val" id="kv-nrr">–</div>
+        <div class="kpi-label">Avg Net Run Rate</div>
+        <div class="kpi-delta" id="kd-nrr">across seasons</div>
+      </div>
+      <div class="kpi-card" id="kpi-sr">
+        <div class="kpi-icon">⚡</div>
+        <div class="kpi-val" id="kv-sr">–</div>
+        <div class="kpi-label">Avg Strike Rate</div>
+        <div class="kpi-delta" id="kd-sr">batting</div>
+      </div>
+      <div class="kpi-card" id="kpi-economy">
+        <div class="kpi-icon">🎯</div>
+        <div class="kpi-val" id="kv-economy">–</div>
+        <div class="kpi-label">Avg Economy</div>
+        <div class="kpi-delta" id="kd-economy">bowling</div>
+      </div>
+    </div>
+
+    <!-- Charts Row 1 -->
+    <div class="charts-row two-col">
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3>Season Win %</h3>
+          <span class="chart-badge">TREND</span>
+        </div>
+        <div id="chart-wintrend" class="chart-body"></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3>W/L Distribution</h3>
+          <span class="chart-badge">4 SEASONS</span>
+        </div>
+        <div id="chart-wldist" class="chart-body"></div>
+      </div>
+    </div>
+
+    <!-- Charts Row 2 -->
+    <div class="charts-row two-col">
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3>Runs Scored vs Conceded</h3>
+          <span class="chart-badge">PER SEASON</span>
+        </div>
+        <div id="chart-runs-compare" class="chart-body"></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3>Net Run Rate Trend</h3>
+          <span class="chart-badge">NRR</span>
+        </div>
+        <div id="chart-nrr" class="chart-body"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────── TAB 2: TEAM ANALYSIS ─────── -->
+  <section id="tab-team" class="tab-section">
+    <div class="charts-row two-col">
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3>Home vs Away Performance</h3>
+          <span class="chart-badge">VENUE SPLIT</span>
+        </div>
+        <div id="chart-homeaway" class="chart-body"></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3>Toss Impact Analysis</h3>
+          <span class="chart-badge">TOSS WIN/LOSS</span>
+        </div>
+        <div id="chart-toss" class="chart-body"></div>
+      </div>
+    </div>
+    <div class="charts-row two-col">
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3>Chase vs Defend Success</h3>
+          <span class="chart-badge">STRATEGY</span>
+        </div>
+        <div id="chart-chase-defend" class="chart-body"></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3>Opponent Win Rate</h3>
+          <span class="chart-badge">HEAD TO HEAD</span>
+        </div>
+        <div id="chart-opponent" class="chart-body"></div>
+      </div>
+    </div>
+    <div class="charts-row one-col">
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3>Venue Performance Heatmap</h3>
+          <span class="chart-badge">WIN % BY VENUE</span>
+        </div>
+        <div id="chart-venue-heatmap" class="chart-body tall"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────── TAB 3: PLAYER ANALYSIS ─────── -->
+  <section id="tab-player" class="tab-section">
+    <div class="charts-row two-col">
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3>Top Run Scorers</h3>
+          <span class="chart-badge">CAREER 2022–25</span>
+        </div>
+        <div id="chart-top-batters" class="chart-body tall"></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3>Top Wicket Takers</h3>
+          <span class="chart-badge">CAREER 2022–25</span>
+        </div>
+        <div id="chart-top-bowlers" class="chart-body tall"></div>
+      </div>
+    </div>
+    <div class="charts-row two-col">
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3>Strike Rate vs Batting Avg</h3>
+          <span class="chart-badge">SCATTER</span>
+        </div>
+        <div id="chart-sr-avg" class="chart-body tall"></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3>Economy Rate Benchmark</h3>
+          <span class="chart-badge">BOWLING</span>
+        </div>
+        <div id="chart-economy" class="chart-body tall"></div>
+      </div>
+    </div>
+    <div class="charts-row one-col">
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3>Virat Kohli — Season-by-Season Evolution</h3>
+          <span class="chart-badge">KING KOHLI</span>
+        </div>
+        <div id="chart-kohli" class="chart-body"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────── TAB 4: MATCH ANALYSIS ─────── -->
+  <section id="tab-match" class="tab-section">
+    <!-- Match table -->
+    <div class="chart-card full-width" style="margin-bottom:20px;">
+      <div class="chart-header">
+        <h3>Match Results Log</h3>
+        <div style="display:flex;gap:10px;align-items:center;">
+          <input class="search-box" id="matchSearch" placeholder="Search opponent / venue…" oninput="filterMatchTable()" />
+          <span class="chart-badge" id="match-count-badge">–</span>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="data-table" id="matchTable">
+          <thead>
+            <tr>
+              <th>Season</th>
+              <th>Match</th>
+              <th>Opponent</th>
+              <th>Venue</th>
+              <th>H/A</th>
+              <th>Toss</th>
+              <th>RCB Innings</th>
+              <th>RCB Score</th>
+              <th>Opp Score</th>
+              <th>Result</th>
+              <th>Margin</th>
+              <th>Match NRR</th>
+            </tr>
+          </thead>
+          <tbody id="matchTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="charts-row two-col">
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3>Score Distribution</h3>
+          <span class="chart-badge">HISTOGRAM</span>
+        </div>
+        <div id="chart-score-dist" class="chart-body"></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3>Runs Scored vs Conceded</h3>
+          <span class="chart-badge">SCATTER</span>
+        </div>
+        <div id="chart-match-scatter" class="chart-body"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────── TAB 5: ADVANCED INSIGHTS ─────── -->
+  <section id="tab-advanced" class="tab-section">
+    <!-- Phase Analysis -->
+    <div class="charts-row three-col">
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3>Powerplay Run Rate</h3>
+          <span class="chart-badge">OV 1–6</span>
+        </div>
+        <div id="chart-pp" class="chart-body"></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3>Middle Overs Run Rate</h3>
+          <span class="chart-badge">OV 7–15</span>
+        </div>
+        <div id="chart-mid" class="chart-body"></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3>Death Overs Run Rate</h3>
+          <span class="chart-badge">OV 16–20</span>
+        </div>
+        <div id="chart-death" class="chart-body"></div>
+      </div>
+    </div>
+
+    <!-- Impact Score -->
+    <div class="charts-row one-col">
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3>Player Impact Score Leaderboard</h3>
+          <span class="chart-badge">COMPOSITE METRIC</span>
+        </div>
+        <div id="chart-impact" class="chart-body tall"></div>
+      </div>
+    </div>
+
+    <!-- Insights Cards -->
+    <div class="insights-grid">
+      <div class="insight-card red">
+        <div class="insight-icon">⚠</div>
+        <h4>Bowling Economy Issue</h4>
+        <p>Death overs economy averaged <strong>9.2 RPO</strong> in 2022–23, significantly above the ideal 8.0. A dedicated yorker bowler is the #1 priority.</p>
+      </div>
+      <div class="insight-card gold">
+        <div class="insight-icon">🎯</div>
+        <h4>Kohli Dependency</h4>
+        <p>Kohli contributes <strong>20–25%</strong> of total team runs every season. When dismissed cheaply, RCB's win probability drops by ~35%.</p>
+      </div>
+      <div class="insight-card teal">
+        <div class="insight-icon">🏆</div>
+        <h4>2025 Turnaround</h4>
+        <p>Win rate jumped from <strong>46% → 73%</strong> between 2024 and 2025 — the biggest single-season improvement in the franchise's recent history.</p>
+      </div>
+      <div class="insight-card red">
+        <div class="insight-icon">🏟</div>
+        <h4>Chinnaswamy Fortress</h4>
+        <p>RCB's home win rate at Chinnaswamy is <strong>~15% higher</strong> than away games. Prioritising home wins is a key strategic lever.</p>
+      </div>
+      <div class="insight-card gold">
+        <div class="insight-icon">⚡</div>
+        <h4>Powerplay Improvement</h4>
+        <p>Powerplay run rate grew from <strong>7.8 → 8.5 RPO</strong> (2022–2025), driven by more aggressive opening partnerships and positive intent.</p>
+      </div>
+      <div class="insight-card teal">
+        <div class="insight-icon">🔮</div>
+        <h4>Predicted Playing XI</h4>
+        <p>Data suggests the optimal 2025 lineup: <strong>Kohli, du Plessis, Patidar, Maxwell, Salt, Jacks, Hasaranga, Siraj, Hazlewood, Yash Dayal, Akash Deep</strong>.</p>
+      </div>
+    </div>
+
+    <!-- Radar Chart -->
+    <div class="charts-row one-col">
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3>Team Strength Radar — Season Comparison</h3>
+          <span class="chart-badge">MULTI-DIMENSION</span>
+        </div>
+        <div id="chart-radar" class="chart-body"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer class="footer">
+  <p>
+    <strong class="rcb-red">RCB Analytics Command Center</strong>
+    &nbsp;|&nbsp; Data: IPL 2022–2025 &nbsp;|&nbsp;
+    Inspired by ESPNcricinfo & IPL Official Data &nbsp;|&nbsp;
+    Built with Plotly.js &nbsp;|&nbsp;
+    <span class="rcb-gold">Play Bold.</span>
+  </p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

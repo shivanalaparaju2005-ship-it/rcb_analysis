@@ -1,0 +1,57 @@
+match_id,season,match_no,opponent,venue,home_away,toss_won,toss_decision,rcb_runs,opponent_runs,result,margin_runs,nrr_contribution,pitch_type
+1001,2022,1,Punjab Kings,M. Chinnaswamy Stadium Bangalore,Home,Yes,field,182,170,Win,12,0.433,batting_friendly
+1002,2022,2,Kolkata Knight Riders,Eden Gardens Kolkata,Away,No,bat,158,162,Loss,-4,-0.133,neutral
+1003,2022,3,Rajasthan Royals,Narendra Modi Stadium Ahmedabad,Away,Yes,bat,170,169,Win,1,0.023,neutral
+1004,2022,4,Mumbai Indians,M. Chinnaswamy Stadium Bangalore,Home,No,bat,164,146,Win,18,0.686,batting_friendly
+1005,2022,5,Chennai Super Kings,MA Chidambaram Stadium Chennai,Away,Yes,field,152,156,Loss,-4,-0.119,bowling_friendly
+1006,2022,6,Delhi Capitals,Arun Jaitley Stadium Delhi,Away,No,bat,171,157,Win,14,0.442,batting_friendly
+1007,2022,7,Sunrisers Hyderabad,M. Chinnaswamy Stadium Bangalore,Home,Yes,bat,192,182,Win,10,0.307,batting_friendly
+1008,2022,8,Gujarat Titans,Narendra Modi Stadium Ahmedabad,Away,No,bat,160,168,Loss,-8,-0.248,neutral
+1009,2022,9,Lucknow Super Giants,BRSABV Ekana Stadium Lucknow,Away,Yes,field,155,162,Loss,-7,-0.221,bowling_friendly
+1010,2022,10,Punjab Kings,Punjab Cricket Assoc. Stadium Mohali,Away,No,bat,174,159,Win,15,0.490,batting_friendly
+1011,2022,11,Rajasthan Royals,M. Chinnaswamy Stadium Bangalore,Home,Yes,bat,180,157,Win,23,0.769,batting_friendly
+1012,2022,12,Kolkata Knight Riders,M. Chinnaswamy Stadium Bangalore,Home,No,field,161,163,Loss,-2,-0.062,batting_friendly
+1013,2022,13,Mumbai Indians,Wankhede Stadium Mumbai,Away,Yes,bat,148,151,Loss,-3,-0.111,batting_friendly
+1014,2022,14,Gujarat Titans,M. Chinnaswamy Stadium Bangalore,Home,No,bat,170,168,Win,2,0.062,batting_friendly
+1015,2023,1,Mumbai Indians,M. Chinnaswamy Stadium Bangalore,Home,Yes,bat,199,186,Win,13,0.433,batting_friendly
+1016,2023,2,Sunrisers Hyderabad,Rajiv Gandhi Stadium Hyderabad,Away,Yes,field,186,197,Loss,-11,-0.369,batting_friendly
+1017,2023,3,Delhi Capitals,M. Chinnaswamy Stadium Bangalore,Home,No,bat,174,151,Win,23,0.770,batting_friendly
+1018,2023,4,Chennai Super Kings,MA Chidambaram Stadium Chennai,Away,Yes,bat,162,168,Loss,-6,-0.200,bowling_friendly
+1019,2023,5,Kolkata Knight Riders,Eden Gardens Kolkata,Away,No,field,177,166,Win,11,0.366,neutral
+1020,2023,6,Lucknow Super Giants,M. Chinnaswamy Stadium Bangalore,Home,Yes,bat,212,193,Win,19,0.633,batting_friendly
+1021,2023,7,Gujarat Titans,Narendra Modi Stadium Ahmedabad,Away,Yes,field,170,173,Loss,-3,-0.100,neutral
+1022,2023,8,Rajasthan Royals,M. Chinnaswamy Stadium Bangalore,Home,No,bat,189,176,Win,13,0.433,batting_friendly
+1023,2023,9,Punjab Kings,M. Chinnaswamy Stadium Bangalore,Home,Yes,bat,175,163,Win,12,0.400,batting_friendly
+1024,2023,10,Mumbai Indians,Wankhede Stadium Mumbai,Away,No,field,181,165,Win,16,0.533,batting_friendly
+1025,2023,11,Chennai Super Kings,M. Chinnaswamy Stadium Bangalore,Home,Yes,bat,160,157,Win,3,0.100,batting_friendly
+1026,2023,12,Delhi Capitals,Arun Jaitley Stadium Delhi,Away,No,bat,153,161,Loss,-8,-0.267,batting_friendly
+1027,2023,13,Sunrisers Hyderabad,M. Chinnaswamy Stadium Bangalore,Home,Yes,field,186,163,Win,23,0.767,batting_friendly
+1028,2023,14,Kolkata Knight Riders,M. Chinnaswamy Stadium Bangalore,Home,No,bat,157,160,Loss,-3,-0.100,batting_friendly
+1029,2024,1,Punjab Kings,Punjab Cricket Assoc. Stadium Mohali,Away,Yes,field,183,176,Win,7,0.233,batting_friendly
+1030,2024,2,Rajasthan Royals,Sawai Mansingh Stadium Jaipur,Away,No,bat,148,183,Loss,-35,-1.167,neutral
+1031,2024,3,Sunrisers Hyderabad,M. Chinnaswamy Stadium Bangalore,Home,No,bat,206,175,Win,31,1.033,batting_friendly
+1032,2024,4,Chennai Super Kings,M. Chinnaswamy Stadium Bangalore,Home,Yes,bat,174,182,Loss,-8,-0.267,batting_friendly
+1033,2024,5,Kolkata Knight Riders,Eden Gardens Kolkata,Away,No,field,157,222,Loss,-65,-2.167,neutral
+1034,2024,6,Lucknow Super Giants,BRSABV Ekana Stadium Lucknow,Away,Yes,bat,172,165,Win,7,0.233,bowling_friendly
+1035,2024,7,Gujarat Titans,M. Chinnaswamy Stadium Bangalore,Home,No,field,175,158,Win,17,0.567,batting_friendly
+1036,2024,8,Mumbai Indians,Wankhede Stadium Mumbai,Away,Yes,bat,164,173,Loss,-9,-0.300,batting_friendly
+1037,2024,9,Delhi Capitals,M. Chinnaswamy Stadium Bangalore,Home,No,bat,187,175,Win,12,0.400,batting_friendly
+1038,2024,10,Rajasthan Royals,M. Chinnaswamy Stadium Bangalore,Home,Yes,bat,167,176,Loss,-9,-0.300,batting_friendly
+1039,2024,11,Mumbai Indians,M. Chinnaswamy Stadium Bangalore,Home,No,field,172,164,Win,8,0.267,batting_friendly
+1040,2024,12,Sunrisers Hyderabad,Rajiv Gandhi Stadium Hyderabad,Away,Yes,field,165,171,Loss,-6,-0.200,batting_friendly
+1041,2024,13,Punjab Kings,M. Chinnaswamy Stadium Bangalore,Home,No,bat,168,177,Loss,-9,-0.300,batting_friendly
+1042,2025,1,Mumbai Indians,M. Chinnaswamy Stadium Bangalore,Home,Yes,bat,201,172,Win,29,0.967,batting_friendly
+1043,2025,2,Delhi Capitals,Arun Jaitley Stadium Delhi,Away,No,field,191,174,Win,17,0.567,batting_friendly
+1044,2025,3,Chennai Super Kings,M. Chinnaswamy Stadium Bangalore,Home,Yes,bat,194,185,Win,9,0.300,batting_friendly
+1045,2025,4,Punjab Kings,M. Chinnaswamy Stadium Bangalore,Home,No,field,178,163,Win,15,0.500,batting_friendly
+1046,2025,5,Kolkata Knight Riders,Eden Gardens Kolkata,Away,Yes,bat,168,175,Loss,-7,-0.233,neutral
+1047,2025,6,Rajasthan Royals,Sawai Mansingh Stadium Jaipur,Away,No,bat,183,170,Win,13,0.433,neutral
+1048,2025,7,Sunrisers Hyderabad,M. Chinnaswamy Stadium Bangalore,Home,Yes,field,196,161,Win,35,1.167,batting_friendly
+1049,2025,8,Gujarat Titans,Narendra Modi Stadium Ahmedabad,Away,No,bat,174,172,Win,2,0.067,neutral
+1050,2025,9,Lucknow Super Giants,M. Chinnaswamy Stadium Bangalore,Home,Yes,bat,203,166,Win,37,1.233,batting_friendly
+1051,2025,10,Mumbai Indians,Wankhede Stadium Mumbai,Away,No,field,178,181,Loss,-3,-0.100,batting_friendly
+1052,2025,11,Delhi Capitals,M. Chinnaswamy Stadium Bangalore,Home,Yes,bat,186,162,Win,24,0.800,batting_friendly
+1053,2025,12,Punjab Kings,Punjab Cricket Assoc. Stadium Mohali,Away,No,bat,171,184,Loss,-13,-0.433,batting_friendly
+1054,2025,13,Chennai Super Kings,MA Chidambaram Stadium Chennai,Away,Yes,field,162,171,Loss,-9,-0.300,bowling_friendly
+1055,2025,14,Rajasthan Royals,M. Chinnaswamy Stadium Bangalore,Home,No,bat,210,178,Win,32,1.067,batting_friendly
+1056,2025,15,Kolkata Knight Riders,M. Chinnaswamy Stadium Bangalore,Home,Yes,bat,197,175,Win,22,0.733,batting_friendly

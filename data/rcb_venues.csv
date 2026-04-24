@@ -1,0 +1,11 @@
+venue_name,city,home_ground,pitch_type,first_innings_avg_score,matches_played,rcb_wins,rcb_losses,rcb_win_pct,avg_rcb_score,avg_opponent_score,rcb_net_run_diff
+M. Chinnaswamy Stadium,Bangalore,Yes,batting_friendly,182,23,17,6,73.9,182,168,14
+Wankhede Stadium,Mumbai,No,batting_friendly,172,5,2,3,40.0,166,170,-4
+MA Chidambaram Stadium,Chennai,No,bowling_friendly,158,4,1,3,25.0,157,168,-11
+Narendra Modi Stadium,Ahmedabad,No,neutral,170,4,2,2,50.0,168,170,-2
+Eden Gardens,Kolkata,No,neutral,163,4,1,3,25.0,161,172,-11
+Arun Jaitley Stadium,Delhi,No,batting_friendly,168,4,3,1,75.0,177,161,16
+Rajiv Gandhi Stadium,Hyderabad,No,batting_friendly,175,3,1,2,33.3,172,175,-3
+BRSABV Ekana Stadium,Lucknow,No,bowling_friendly,160,3,2,1,66.7,168,162,6
+Sawai Mansingh Stadium,Jaipur,No,neutral,165,3,1,2,33.3,163,174,-11
+Punjab Cricket Assoc. Stadium,Mohali,No,batting_friendly,173,3,2,1,66.7,176,168,8
